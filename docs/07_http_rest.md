@@ -65,6 +65,7 @@ prerequisites:
     * `401 Unauthorized` (хто ти?).
     * `403 Forbidden` (я знаю хто ти, але тобі сюди не можна).
     * `404 Not Found` (немає такого).
+    * `429 Too Many Requests` (забагато запитів за одиницю часу, спрацював ліміт частоти / rate limit).
 * **5xx (Server Error):** Я (сервер) помилився. (`500 Internal Server Error`, `502 Bad Gateway`).
 
 ---
@@ -206,6 +207,17 @@ HTTPS шифрує тіло запиту і заголовки через TLS. D
 Запит: Request Line (метод, шлях, версія) — обов'язково. Headers (Host, Content-Type) — частково обов'язково. Body — тільки для POST/PUT/PATCH.
 
 Відповідь: Status Line (версія, код, текст) — обов'язково. Headers (Content-Type, Set-Cookie) — зазвичай є. Body — HTML/JSON/файл, опціонально.
+
+</details>
+
+6. У чому різниця між статусами `403 Forbidden` та `429 Too Many Requests` і чи можна покладатися лише на заголовок `User-Agent` для контролю доступу?
+
+<details markdown="1">
+<summary>Відповідь</summary>
+
+`403 Forbidden` означає заборону доступу за правилами або правами, а `429 Too Many Requests` сигналізує про перевищення ліміту частоти запитів (rate limit) за вікно часу.
+
+На `User-Agent` покладатися не можна: це звичайний текстовий заголовок, який будь-який клієнт може підмінити в один рядок (наприклад, через `curl -A`).
 
 </details>
 

@@ -62,6 +62,9 @@ https://www.rfc-editor.org/rfc/rfc1035.html
 **[17] TLS 1.3 — RFC 8446**  
 https://www.rfc-editor.org/rfc/rfc8446.html
 
+**[18] HTTP Message Signatures - RFC 9421**  
+https://www.rfc-editor.org/rfc/rfc9421.html
+
 ---
 
 ## Примітки
